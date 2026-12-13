@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo de landing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body,body.gsc-overflow-hidden{height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;touch-action:auto!important}
+.gsc-modal-background-image,.gsc-modal-background-image-visible{display:none!important}
+body{--cp:#0F6E56;--cs:#1D9E75;--ca:#5BB8D4;--bg:#0A0E17;--tx:#E0E0E0;--mu:#AAA;--card:#0D1117;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;padding-bottom:90px}
+body.minimalista{--bg:#F7F2FA;--tx:#000;--mu:#222;--card:#fff}
+body.clasico{--bg:#EBEBEB;--tx:#333;--mu:#666;--card:#fff}
+#app{max-width:520px;margin:0 auto;min-height:100vh}
+.rb{background:#FAC775;color:#412402;font-size:12px;padding:6px 12px;text-align:center;line-height:1.4}
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,var(--cp),var(--cs));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;transition:opacity .7s,transform .7s}
+#splash.off{opacity:0;transform:scale(1.08);pointer-events:none}
+#splash h1{color:#fff;font-size:26px;font-weight:800;text-align:center}
+#splash p{margin-top:10px;color:rgba(255,255,255,.9);font-style:italic}
+.ld{margin-top:34px;width:44px;height:44px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#lBanner{width:100%;aspect-ratio:40/13;max-height:300px;overflow:hidden;background:linear-gradient(135deg,var(--cp),var(--cs))}
+#lBanner img{width:100%;height:100%;object-fit:cover;display:block}
+#lDesc{margin:12px;padding:14px 16px;border-radius:14px;font-size:14px;text-align:center;line-height:1.7;color:#fff;background:rgba(10,14,23,.72)}
+.minimalista #lDesc,.clasico #lDesc{color:var(--tx);background:rgba(255,255,255,.85)}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 10px 0}
+.gi{background:#f3e9d2;padding:10px 10px 12px;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 28px rgba(120,85,40,.35);transform:rotate(-1.2deg)}
+.gi:nth-child(even){transform:rotate(1.2deg)}
+.ph{height:130px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8a6a3a;font-size:13px;font-style:italic}
+.ph.v{border:2px dashed #b9a57f}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.8) contrast(.92) saturate(.85);border:1px solid #b9a57f}
+.sec{padding:22px 16px 0}
+.item{background:var(--card);border-left:4px solid var(--ca);border-radius:10px;padding:14px}
+.cl{font-size:11px;text-transform:uppercase;color:var(--mu);font-weight:700;letter-spacing:.5px}
+.cv{font-size:15px;font-weight:600;margin-top:3px;word-break:break-word}
+.btns{display:flex;flex-direction:column;gap:10px;padding:22px 16px 0}
+.b{text-align:center;padding:16px 18px;border-radius:12px;font-weight:700;font-size:16px;color:#fff;text-decoration:none;min-height:52px;display:flex;align-items:center;justify-content:center}
+.b1{background:linear-gradient(135deg,var(--cp),var(--cs))}.b2{background:#25D366}.b3{background:var(--cp)}.b4{background:#4285F4}
+footer{background:#000;color:#fff;text-align:center;padding:26px 16px;margin-top:24px}
+.minimalista footer{background:#EFE3F7;color:#000}.clasico footer{background:#fff;border-top:1px solid #DDD;color:#2D3277}
+.fn{font-weight:700;font-size:14px;color:var(--ca)}.minimalista .fn,.clasico .fn{color:inherit}
+.fs{font-size:12px;opacity:.7;margin-top:4px}
+#gb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;font:700 14px system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:0;background:#222;color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#cp{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:520px;margin:0 auto;max-height:62vh;overflow:auto;background:#fff;color:#222;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.35)}
+#cp[hidden]{display:none}
+#cp label{display:block;font-size:12px;color:#555;margin:10px 0 4px}
+#cp input,#cp textarea,#cp select{width:100%;font:15px system-ui,sans-serif;padding:8px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#222}
+#cp h3{font-size:15px;margin-top:16px;border-top:1px solid #ddd;padding-top:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r{display:flex;gap:8px;margin-top:8px}.r input{flex:1}
+.bt{font:700 14px system-ui,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid #888;background:#f4f4f4;color:#222;cursor:pointer}
+#msg{font-size:13px;color:#0F6E56;margin:8px 0;min-height:18px}
+#imagenes{background:#fff;margin-top:6px}#imagenes img{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="splash"><h1 id="sn"></h1><p>Cargando tu página…</p><div class="ld"></div></div>
+<div id="app">
+<div class="rb">Demo de diseño: las fotos son de referencia y no se incluyen en tu sitio final.</div>
+<div id="lBanner"></div>
+<p id="lDesc"></p>
+<section class="gal" id="gal"></section>
+<section class="sec"><div class="item"><div class="cl">📍 Dirección</div><div class="cv" id="lDir"></div></div></section>
+<div class="btns">
+<a class="b b1" href="#" onclick="return false">🛍️ Ver catálogo</a>
+<a class="b b2" href="#" onclick="return false">💬 WhatsApp</a>
+<a class="b b3" href="#" onclick="return false">📞 Llamar</a>
+<a class="b b4" id="maps" href="#" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+</div>
+<footer><p class="fn" id="fn"></p><p class="fs">Gracias por visitarnos</p></footer>
+</div>
+<button id="gb" type="button">Configurar</button>
+<div id="cp" hidden>
+<div class="r2">
+<div><label for="e">Estilo</label><select id="e"><option value="cenotes">Cenotes</option><option value="artes">Artesanías</option><option value="ruinas">Ruinas mayas</option><option value="super">Supermercado</option></select></div>
+<div><label for="pl">Plantilla</label><select id="pl"><option value="futurista">Futurista</option><option value="minimalista">Minimalista</option><option value="clasico">Clásico</option></select></div>
+</div>
+<label for="n">Nombre del negocio</label><input id="n" type="text">
+<label for="d">Descripción</label><textarea id="d" rows="2"></textarea>
+<label for="l">Ubicación</label><input id="l" type="text">
+<h3>Buscar imágenes en Google</h3>
+<label for="slot">¿Dónde la pongo?</label>
+<select id="slot"><option value="b">Banner</option><option value="0">Foto 1</option><option value="1">Foto 2</option><option value="2">Foto 3</option><option value="3">Foto 4</option></select>
+<div class="r"><input id="q" type="search" aria-label="Qué buscar"><button class="bt" id="bs" type="button">Buscar</button></div>
+<div class="r"><button class="bt" id="bd" type="button">Buscar con la descripción</button><button class="bt" id="bq" type="button">Quitar imagen</button></div>
+<div id="msg" role="status">Toca una imagen del resultado para ponerla en el lugar elegido.</div>
+<div id="imagenes"></div>
+<div class="r"><button class="bt" id="cx" type="button" style="flex:1">Cerrar</button></div>
+</div>
+<script>
+var ID_BUSCADOR="922eabdfa019e4685";
+var S={
+cenotes:{cp:'#0F6E56',cs:'#1D9E75',ca:'#5BB8D4',n:'Cenote Kinich',d:'Nado y snorkel en agua cristalina, con guías locales, vestidores y zona de descanso.',l:'Valladolid, Yucatán',q:'cenote Yucatán agua cristalina'},
+artes:{cp:'#993C1D',cs:'#D4537E',ca:'#EF9F27',n:'Taller Ixchel',d:'Textiles bordados a mano, cerámica y joyería de artesanos de la región.',l:'Mérida, Yucatán',q:'artesanías mayas textiles bordados Yucatán'},
+ruinas:{cp:'#27500A',cs:'#854F0B',ca:'#97C459',n:'Recorridos Kukulcán',d:'Visitas guiadas a la zona arqueológica, con historia maya y transporte incluido.',l:'Chichén Itzá, Yucatán',q:'Chichén Itzá pirámide zona arqueológica'},
+super:{cp:'#A32D2D',cs:'#E24B4A',ca:'#FAC775',n:'Súper El Mayab',d:'Frutas, abarrotes y productos regionales, con ofertas cada semana. Pide por WhatsApp y recoge en tienda.',l:'Mérida, Yucatán',q:'mercado frutas verduras Mérida Yucatán'}
+};
+var $=function(i){return document.getElementById(i)};
+var st={e:'cenotes',pl:'futurista',n:S.cenotes.n,d:S.cenotes.d,l:S.cenotes.l,b:'',f:['','','','']};
+function img(url,host){
+ var im=new Image();im.referrerPolicy='no-referrer';im.alt='';
+ im.onerror=function(){host.textContent='No se pudo cargar'};
+ im.src=url;host.textContent='';host.appendChild(im);
+}
+function draw(){
+ var s=S[st.e],b=document.body;
+ b.style.setProperty('--cp',s.cp);b.style.setProperty('--cs',s.cs);b.style.setProperty('--ca',s.ca);
+ b.className=st.pl==='futurista'?'':st.pl;
+ var nom=st.n.trim()||'Nombre del negocio';
+ $('sn').textContent=nom;$('fn').textContent='⚡ '+nom;
+ $('lDesc').textContent=st.d.trim()||'Descripción del negocio';
+ $('lDir').textContent=st.l.trim()||'Ubicación';
+ $('maps').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(st.l);
+ var bn=$('lBanner');bn.textContent='';if(st.b)img(st.b,bn);
+ var g=$('gal');g.textContent='';
+ st.f.forEach(function(u,i){
+  var c=document.createElement('div'),h=document.createElement('div');
+  c.className='gi';h.className='ph'+(u?'':' v');
+  if(u)img(u,h);else h.textContent='Foto '+(i+1);
+  c.appendChild(h);g.appendChild(c);
+ });
+}
+function lleno(){$('e').value=st.e;$('pl').value=st.pl;$('n').value=st.n;$('d').value=st.d;$('l').value=st.l;$('q').value=S[st.e].q}
+$('e').addEventListener('change',function(){
+ var o=S[st.e],igual=st.n===o.n&&st.d===o.d&&st.l===o.l;
+ st.e=$('e').value;
+ if(igual){var p=S[st.e];st.n=p.n;st.d=p.d;st.l=p.l}
+ lleno();draw();
+});
+$('pl').addEventListener('change',function(){st.pl=$('pl').value;draw()});
+[['n','n'],['d','d'],['l','l']].forEach(function(x){$(x[0]).addEventListener('input',function(){st[x[1]]=$(x[0]).value;draw()})});
+$('gb').addEventListener('click',function(){$('cp').hidden=false;$('gb').hidden=true});
+$('cx').addEventListener('click',function(){$('cp').hidden=true;$('gb').hidden=false});
+function msg(t){$('msg').textContent=t}
+var cse=0,pend='';
+function ejecutar(q){
+ var el=google.search.cse.element.getElement('fotos');
+ if(!el){google.search.cse.element.render({div:'imagenes',tag:'searchresults-only',gname:'fotos',attributes:{enableImageSearch:true,defaultToImageSearch:true,disableWebSearch:true}});el=google.search.cse.element.getElement('fotos')}
+ if(el)el.execute(q);
+}
+function buscar(){
+ var q=$('q').value.trim();
+ if(!q){msg('Escribe qué buscar.');return}
+ if(navigator.onLine===false){msg('No hay internet para visualizar imágenes.');return}
+ pend=q;msg('Buscando…');
+ if(cse===2){ejecutar(q);return}
+ if(cse===1)return;
+ cse=1;
+ window.__gcse={parsetags:'explicit',initializationCallback:function(){
+  cse=2;var go=function(){ejecutar(pend)};
+  if(document.readyState==='complete')go();else addEventListener('load',go);
+ }};
+ var sc=document.createElement('script');
+ sc.src='https://cse.google.com/cse.js?cx='+encodeURIComponent(ID_BUSCADOR);
+ sc.onerror=function(){cse=0;sc.remove();msg('No se pudo cargar el buscador. Revisa tu internet.')};
+ document.head.appendChild(sc);
+}
+$('bs').addEventListener('click',buscar);
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter')buscar()});
+$('bd').addEventListener('click',function(){
+ $('q').value=(st.d.split(/\s+/).slice(0,8).join(' ')+' '+st.l).trim();buscar();
+});
+function nombreSlot(){var s=$('slot');return s.options[s.selectedIndex].text}
+function poner(url){
+ var v=$('slot').value;
+ if(v==='b')st.b=url;else st.f[+v]=url;
+ draw();msg('✓ Imagen puesta en '+nombreSlot());
+ var s=$('slot');if(s.selectedIndex<s.options.length-1)s.selectedIndex++;
+}
+$('imagenes').addEventListener('click',function(e){
+ var c=e.target.closest('.gsc-imageResult'),im=c&&c.querySelector('img.gs-image');
+ if(!im)return;
+ e.preventDefault();e.stopPropagation();poner(im.src);
+},true);
+$('bq').addEventListener('click',function(){
+ var v=$('slot').value;
+ if(v==='b')st.b='';else st.f[+v]='';
+ draw();msg('Imagen quitada de '+nombreSlot());
+});
+setTimeout(function(){$('splash').classList.add('off');setTimeout(function(){$('splash').style.display='none'},750)},1800);
+lleno();draw();
+</script>
+</body>
+</html>
